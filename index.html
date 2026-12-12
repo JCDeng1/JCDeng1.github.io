@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alex Deng (吉超) — Engineering &amp; Software Portfolio</title>
+  <title>Alex Deng (鄧吉超) — Engineer · Creator · Entrepreneur</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -18,14 +18,14 @@
       <a href="#hero" class="brand">
         <span class="brand-dot"></span>
         <span class="brand-text">ALEX DENG</span>
-        <span class="brand-tag">NTU</span>
+        <span class="brand-tag">MM × TW</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#about" class="nav-link" data-i18n="nav.about">關於我</a>
-        <a href="#projects" class="nav-link" data-i18n="nav.projects">專案作品</a>
-        <a href="#skills" class="nav-link" data-i18n="nav.skills">能力與修課</a>
-        <a href="#life" class="nav-link" data-i18n="nav.life">生活探索</a>
+        <a href="#identity" class="nav-link" data-i18n="nav.identity">身份與背景</a>
+        <a href="#projects" class="nav-link" data-i18n="nav.projects">專案與參與</a>
+        <a href="#craft" class="nav-link" data-i18n="nav.craft">技術與工具</a>
+        <a href="#beyond" class="nav-link" data-i18n="nav.beyond">運動與願景</a>
         <a href="#contact" class="nav-link" data-i18n="nav.contact">聯絡</a>
       </nav>
 
@@ -48,20 +48,20 @@
         <div class="hero-content reveal">
           <div class="status-badge">
             <span class="pulse-dot"></span>
-            <span data-i18n="hero.badge">國立臺灣大學 · 工程 × 軟體開發</span>
+            <span data-i18n="hero.badge">Myanmar → Taiwan · 臺大工科海洋 (NTU ESOE)</span>
           </div>
 
           <h1 class="hero-title">
-            <span class="greeting" data-i18n="hero.greeting">你好，我是</span>
-            <span class="gradient-name">Alex Deng <span class="cn-name">吉超</span></span>
+            <span class="greeting" data-i18n="hero.greeting">Alex Deng · 鄧吉超</span>
+            <span class="gradient-name" data-i18n="hero.headline">Engineer by Education,<br />Creator by Nature,<br />Entrepreneur by Ambition.</span>
           </h1>
 
           <p class="hero-subtitle" data-i18n="hero.subtitle">
-            結合工程力學、自動控制與全端網頁開發的跨領域實踐者。喜歡把生活中的真實需求，做成流暢且能離線運作的互動式數位產品。
+            來自緬甸的 20 歲臺大僑生，就讀工程科學及海洋工程學系。我把工程訓練、軟體與數位魔術實驗、活動設計與跨境視野結合，專注於把想法做成真實可觸及的作品。
           </p>
 
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">探索 GitHub 專案</a>
+            <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">查看專案與經歷</a>
             <button class="btn btn-secondary" id="copyEmailHero">
               <span data-i18n="hero.ctaCopy">複製 Email</span>
             </button>
@@ -72,91 +72,93 @@
 
           <div class="hero-metrics">
             <div class="metric-card">
-              <span class="metric-value">NTU</span>
-              <span class="metric-label" data-i18n="hero.m1">國立臺灣大學</span>
+              <span class="metric-value">NTU ESOE</span>
+              <span class="metric-label" data-i18n="hero.m1">工程科學及海洋工程學系</span>
             </div>
             <div class="metric-card">
-              <span class="metric-value">5+</span>
-              <span class="metric-label" data-i18n="hero.m2">GitHub 公開專案</span>
+              <span class="metric-value">Myanmar × Taiwan</span>
+              <span class="metric-label" data-i18n="hero.m2">跨文化連結與僑生視角</span>
             </div>
             <div class="metric-card">
-              <span class="metric-value">PWA &amp; 3D</span>
-              <span class="metric-label" data-i18n="hero.m3">離線應用與互動視覺</span>
+              <span class="metric-value">Builder &amp; Creator</span>
+              <span class="metric-label" data-i18n="hero.m3">軟體開發 · 平面設計 · 數位魔術</span>
             </div>
           </div>
         </div>
 
         <div class="hero-visual reveal">
-          <div class="portrait-frame" data-lightbox="assets/portrait.jpg" data-caption-zh="Alex Deng（吉超）" data-caption-en="Alex Deng">
+          <div class="portrait-frame" data-lightbox="assets/portrait.jpg" data-caption-zh="Alex Deng（鄧吉超）" data-caption-en="Alex Deng (鄧吉超)">
             <img src="assets/portrait.jpg" alt="Alex Deng portrait" class="portrait-img" />
             <div class="portrait-overlay">
               <span class="zoom-hint" data-i18n="hero.zoomHint">點擊放大檢視</span>
             </div>
           </div>
           <div class="floating-card card-top">
-            <span class="mono-tag">CONTROL SYSTEMS</span>
-            <span class="card-text" data-i18n="hero.float1">工程力學 × 自動控制</span>
+            <span class="mono-tag">IDENTITY</span>
+            <span class="card-text" data-i18n="hero.float1">緬甸華裔僑生 · 台北公館</span>
           </div>
           <div class="floating-card card-bottom">
-            <span class="mono-tag">PWA · JS · 3D</span>
-            <span class="card-text" data-i18n="hero.float2">SnapLedger &amp; PaperTrade</span>
+            <span class="mono-tag">HANDS-ON</span>
+            <span class="card-text" data-i18n="hero.float2">PWA · 數位魔術 · 社群設計</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About Bento Section -->
-    <section id="about" class="section">
+    <!-- Identity & Cultural Bridge Bento -->
+    <section id="identity" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">01 / ABOUT</span>
-          <h2 class="section-title" data-i18n="about.title">跨足硬派工程與數位產品</h2>
+          <span class="section-eyebrow">01 / IDENTITY &amp; BRIDGE</span>
+          <h2 class="section-title" data-i18n="identity.title">連結緬甸與台灣的跨界視角</h2>
         </div>
 
         <div class="bento-grid">
           <article class="bento-card bento-main reveal">
-            <h3 data-i18n="about.card1Title">從力學控制到軟體思維</h3>
-            <p data-i18n="about.card1Body">
-              就讀於國立臺灣大學，我的訓練橫跨工程力學、自動控制、離岸風力發電與資料結構。工程背景讓我習慣從系統架構與邊界條件思考問題；而軟體開發則讓我能快速把想法變成手機或瀏覽器上立即可用的工具。
+            <span class="mono-tag">MYANMAR → TAIWAN</span>
+            <h3 data-i18n="identity.card1Title">僑生身份不只是求學，更是跨界橋樑</h3>
+            <p data-i18n="identity.card1Body">
+              在緬甸長大、來到台灣就讀國立臺灣大學，這段跨國移動讓我習慣在不同文化與思維之間切換。我不只把自己定位為單一領域的工程學生，更希望成為連結科技、創意、社群與跨境商業機會的實踐者。
             </p>
             <div class="tag-row">
-              <span class="chip">國立臺灣大學 (NTU)</span>
-              <span class="chip" data-i18n="about.tagOia">NTU OIA 國際引路人計畫</span>
-              <span class="chip">AI &amp; FinTech Enthusiast</span>
+              <span class="chip">🇲🇲 Myanmar Origin</span>
+              <span class="chip">🇹🇼 Taipei, Taiwan</span>
+              <span class="chip" data-i18n="identity.tagMocsa">MOCSA 社群參與</span>
+              <span class="chip" data-i18n="identity.tagOia">NTU OIA 國際引路人</span>
             </div>
           </article>
 
-          <article class="bento-card bento-photo reveal" data-lightbox="assets/outdoor.jpg" data-caption-zh="城市日常與探索" data-caption-en="City Exploration">
-            <img src="assets/outdoor.jpg" alt="Alex Deng outdoor" class="bento-img outdoor-img" />
+          <article class="bento-card bento-photo reveal" data-lightbox="assets/outdoor.jpg" data-caption-zh="台北日常 · 臺大生活" data-caption-en="Taipei · Life at NTU">
+            <img src="assets/outdoor.jpg" alt="Alex Deng in Taipei" class="bento-img outdoor-img" />
             <div class="bento-photo-caption">
-              <span class="mono-tag">TAIPEI · NTU</span>
-              <p data-i18n="about.photoCaption">保持好奇心，持續迭代</p>
+              <span class="mono-tag">TAIPEI · GONGGUAN</span>
+              <p data-i18n="identity.photoCaption">保持好奇，從想法走到實作</p>
             </div>
           </article>
 
           <article class="bento-card bento-highlight reveal">
-            <span class="mono-tag">MINDSET</span>
-            <h3 data-i18n="about.card2Title">喜歡動手解決真實痛點</h3>
-            <p data-i18n="about.card2Body">
-              無論是設計能離線記帳的 SnapLedger Pro PWA、零基礎臺美股模擬交易平台，或是 3D 網頁互動模型，我都偏好親手打磨細節與使用者體驗。
+            <span class="mono-tag">THREE ROLES</span>
+            <h3 data-i18n="identity.card2Title">工程訓練 × 創作實驗 × 創業企圖</h3>
+            <p data-i18n="identity.card2Body">
+              大學修習工程力學、流力、電路與資料結構；課外則折騰 Android 刷機與 PWA 工具、設計活動主視覺、把近距離魔術結合手機與手環 App，並持續探索台緬跨境電商與商業模式。
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects & Participation Section -->
     <section id="projects" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">02 / PROJECTS</span>
+          <span class="section-eyebrow">02 / PROJECTS &amp; INVOLVEMENT</span>
           <div class="header-row">
-            <h2 class="section-title" data-i18n="projects.title">精選 GitHub 專案</h2>
+            <h2 class="section-title" data-i18n="projects.title">實作作品與社群參與</h2>
             <div class="filter-bar" role="tablist" aria-label="Filter Projects">
               <button class="filter-btn active" data-filter="all" data-i18n="projects.fAll">全部</button>
-              <button class="filter-btn" data-filter="pwa" data-i18n="projects.fPwa">PWA / JS</button>
-              <button class="filter-btn" data-filter="fintech" data-i18n="projects.fFintech">金融應用</button>
-              <button class="filter-btn" data-filter="web3d" data-i18n="projects.fWeb3d">3D &amp; Web</button>
+              <button class="filter-btn" data-filter="software" data-i18n="projects.fSw">軟體與 PWA</button>
+              <button class="filter-btn" data-filter="community" data-i18n="projects.fComm">社群與設計</button>
+              <button class="filter-btn" data-filter="magic" data-i18n="projects.fMagic">數位魔術與 3D</button>
             </div>
           </div>
         </div>
@@ -165,59 +167,68 @@
       </div>
     </section>
 
-    <!-- Skills & Coursework Interactive Section -->
-    <section id="skills" class="section">
+    <!-- Craft, Coursework & Hardware Ecosystem -->
+    <section id="craft" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">03 / CAPABILITIES</span>
-          <h2 class="section-title" data-i18n="skills.title">領域能力與核心修課</h2>
+          <span class="section-eyebrow">03 / CRAFT &amp; TOOLKIT</span>
+          <h2 class="section-title" data-i18n="craft.title">技術基礎、系統折騰與常用裝備</h2>
         </div>
 
         <div class="skills-panel reveal">
           <div class="skills-tabs" role="tablist">
-            <button class="skill-tab active" data-tab="software" data-i18n="skills.tabSw">軟體與網頁開發</button>
-            <button class="skill-tab" data-tab="engineering" data-i18n="skills.tabEng">工程與控制系統</button>
-            <button class="skill-tab" data-tab="interests" data-i18n="skills.tabInt">跨域探索與 AI</button>
+            <button class="skill-tab active" data-tab="code" data-i18n="craft.tabCode">程式與系統折騰</button>
+            <button class="skill-tab" data-tab="engineering" data-i18n="craft.tabEng">臺大工科核心基礎</button>
+            <button class="skill-tab" data-tab="design" data-i18n="craft.tabDesign">設計、活動與魔術</button>
+            <button class="skill-tab" data-tab="gear" data-i18n="craft.tabGear">軟硬體生態系</button>
           </div>
           <div class="skills-content" id="skillsContent"></div>
         </div>
       </div>
     </section>
 
-    <!-- Life & Exploration Section -->
-    <section id="life" class="section">
+    <!-- Beyond Code: Sports & Vision -->
+    <section id="beyond" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">04 / BEYOND CODE</span>
-          <h2 class="section-title" data-i18n="life.title">課堂與程式碼之外</h2>
+          <span class="section-eyebrow">04 / LIFESTYLE &amp; AMBITION</span>
+          <h2 class="section-title" data-i18n="beyond.title">運動場上的節奏與未來藍圖</h2>
         </div>
 
         <div class="life-grid">
-          <div class="life-photo-card reveal" data-lightbox="assets/hiking.jpg" data-caption-zh="山林攀岩步道挑戰" data-caption-en="Trail Climbing &amp; Outdoor Challenge">
+          <div class="life-photo-card reveal" data-lightbox="assets/hiking.jpg" data-caption-zh="登山岩壁步道 · 一步一步找到著力點" data-caption-en="Hiking & Rock Trail · Step by step">
             <img src="assets/hiking.jpg" alt="Alex climbing a rock trail" class="life-img" />
-            <div class="life-photo-badge">OUTDOOR · HIKING</div>
+            <div class="life-photo-badge">OUTDOOR · TRAIL</div>
           </div>
 
           <div class="life-cards">
             <div class="life-item reveal">
-              <span class="life-icon">⛰️</span>
+              <span class="life-icon">🏸</span>
               <div>
-                <h3 data-i18n="life.l1Title">登山與戶外挑戰</h3>
-                <p data-i18n="life.l1Desc">喜歡走進山林與岩壁步道，在體力與專注力的考驗中保持節奏感，就像除錯一樣一步一步找到著力點。</p>
+                <h3 data-i18n="beyond.b1Title">運動生活：羽球、長泳與球類</h3>
+                <p data-i18n="beyond.b1Desc">
+                  羽球採進攻型打法（習慣 26–27 磅穿線）；長泳會在 50m 泳池進行 1000m–3000m 訓練，平時也打排球、桌球、騎單車與登山，喜歡運動把人聚在一起的能量。
+                </p>
               </div>
             </div>
-            <div class="life-item reveal">
-              <span class="life-icon">🌏</span>
-              <div>
-                <h3 data-i18n="life.l2Title">國際交流與引路人社群</h3>
-                <p data-i18n="life.l2Desc">參與臺大國際引路人／引水人計畫（NTU OIA），拓展跨文化視野與產業連結。</p>
-              </div>
-            </div>
+
             <div class="life-item reveal">
               <span class="life-icon">🪄</span>
               <div>
-                <h3 data-i18n="life.l3Title">AI 工具與創意實驗</h3>
-                <p data-i18n="life.l3Desc">持續嘗試最新的 AI 開發與生成式工具，並對魔術等巧思互動設計抱有濃厚興趣。</p>
+                <h3 data-i18n="beyond.b2Title">創意表達：數位魔術與影像剪輯</h3>
+                <p data-i18n="beyond.b2Desc">
+                  探索近距離魔術手法結合手機網頁與穿戴裝置（手環）的互動體驗；也用 DJI Neo 空拍機與攝影剪輯記錄生活與活動故事。
+                </p>
+              </div>
+            </div>
+
+            <div class="life-item reveal">
+              <span class="life-icon">🌏</span>
+              <div>
+                <h3 data-i18n="beyond.b3Title">未來方向：跨境商業與創業探索</h3>
+                <p data-i18n="beyond.b3Desc">
+                  目標不限於傳統工程職涯，期望結合科技開發、設計執行與緬甸／台灣雙邊脈絡，探索跨境電商、國際貿易與運動相關商業機會。
+                </p>
               </div>
             </div>
           </div>
@@ -229,9 +240,9 @@
     <section id="contact" class="section contact-section">
       <div class="container">
         <div class="contact-card reveal">
-          <span class="section-eyebrow">05 / CONTACT</span>
-          <h2 data-i18n="contact.title">歡迎交流合作或實習機會</h2>
-          <p data-i18n="contact.subtitle">如果你對我的專案有興趣，或想聊聊工程、軟體開發與產品想法，隨時寄信給我！</p>
+          <span class="section-eyebrow">05 / CONNECT</span>
+          <h2 data-i18n="contact.title">一起把有趣的想法變成作品</h2>
+          <p data-i18n="contact.subtitle">無論是軟體開發、活動設計、跨文化專案，或台灣與緬甸之間的商業交流，歡迎隨時聯絡！</p>
           <div class="contact-actions">
             <a href="mailto:alex.2020.kellen@gmail.com" class="btn btn-primary">alex.2020.kellen@gmail.com</a>
             <button class="btn btn-secondary" id="copyEmailContact" data-i18n="contact.copy">複製信箱</button>
@@ -244,7 +255,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 Alex Deng (吉超). Built with interactive HTML/CSS/JS.</span>
+      <span>© 2026 Alex Deng (鄧吉超) · Myanmar × Taiwan</span>
       <span class="footer-hint">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> for Quick Commands</span>
     </div>
   </footer>
@@ -269,7 +280,7 @@
   <!-- Command Palette -->
   <div class="modal-backdrop" id="cmdModal" aria-hidden="true">
     <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command Palette">
-      <input type="text" id="cmdInput" class="cmd-input" placeholder="輸入指令或跳轉區塊... (e.g. projects, theme, lang, email)" autocomplete="off" />
+      <input type="text" id="cmdInput" class="cmd-input" placeholder="輸入指令或跳轉區塊... (e.g. projects, identity, theme, lang)" autocomplete="off" />
       <ul class="cmd-list" id="cmdList"></ul>
     </div>
   </div>
