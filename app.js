@@ -123,7 +123,8 @@ const ITEMS = [
     descEn: "Offline-first PWA combining photo journaling, Android auto-expense tracking, and an Apple Glass UI.",
     bulletsZh: ["離線可用（Service Worker / PWA）", "針對行動端快速記帳與生活紀錄設計", "已公開託管於 GitHub (@JCDeng1)"],
     bulletsEn: ["Offline-capable Progressive Web App", "Built for fast mobile expense & photo logging", "Public repository on GitHub (@JCDeng1)"],
-    link: "https://github.com/JCDeng1/snapledger-pwa"
+    link: "https://github.com/JCDeng1/snapledger-pwa",
+    demo: "https://jcdeng1.github.io/snapledger-pwa/"
   },
   {
     id: "papertrade-learning",
@@ -138,7 +139,8 @@ const ITEMS = [
     descEn: "Beginner-friendly Taiwan & US stock market learning and risk-free paper trading PWA.",
     bulletsZh: ["互動式投資觀念引導", "支援臺美股市場模擬練習", "跨裝置 RWD 與 PWA 安裝支援"],
     bulletsEn: ["Interactive investing fundamentals", "Simulated TW & US market practice", "Cross-device PWA support"],
-    link: "https://github.com/JCDeng1/papertrade-learning"
+    link: "https://github.com/JCDeng1/papertrade-learning",
+    demo: "https://jcdeng1.github.io/papertrade-learning/"
   },
   {
     id: "mocsa-workshop",
@@ -200,7 +202,8 @@ const ITEMS = [
     descEn: "Browser-based 3D model visualization and spatial interaction experiment.",
     bulletsZh: ["網頁端即時 3D 檢視體驗", "結合單車興趣與前端視覺實作", "公開於 GitHub (@JCDeng1)"],
     bulletsEn: ["Real-time 3D browser inspection", "Combines cycling interest with web graphics", "Public on GitHub (@JCDeng1)"],
-    link: "https://github.com/JCDeng1/trinx-free2-3d"
+    link: "https://github.com/JCDeng1/trinx-free2-3d",
+    demo: "https://jcdeng1.github.io/trinx-free2-3d/"
   },
   {
     id: "smart-finance-library",
@@ -302,8 +305,15 @@ function renderProjects() {
           <p class="project-desc">${currentLang === "zh" ? p.descZh : p.descEn}</p>
         </div>
         <div class="project-footer">
-          <span>${currentLang === "zh" ? "查看細節" : "View Details"}</span>
-          <span>→</span>
+          ${
+            p.demo
+              ? `<a href="${p.demo}" target="_blank" rel="noopener noreferrer" class="project-live-link" onclick="event.stopPropagation()">${
+                  currentLang === "zh" ? "直接開啟 ↗" : "Live Demo ↗"
+                }</a>
+                <span>${currentLang === "zh" ? "查看細節 →" : "Details →"}</span>`
+              : `<span>${currentLang === "zh" ? "查看細節" : "View Details"}</span>
+                <span>→</span>`
+          }
         </div>
       </article>
     `
@@ -344,11 +354,25 @@ function openProjectModal(id) {
   const p = ITEMS.find((item) => item.id === id);
   if (!p) return;
   const bullets = currentLang === "zh" ? p.bulletsZh : p.bulletsEn;
-  const linkBtn = p.link
-    ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${
-        currentLang === "zh" ? "前往 GitHub Repository ↗" : "Open GitHub Repository ↗"
-      }</a>`
-    : `<span class="status-pill ${p.status}">${currentLang === "zh" ? p.statusZh : p.statusEn}</span>`;
+  let linkBtn = "";
+  if (p.demo && p.link) {
+    linkBtn = `
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="${p.demo}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${
+          currentLang === "zh" ? "直接開啟網站 ↗" : "Open Live Site ↗"
+        }</a>
+        <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">${
+          currentLang === "zh" ? "GitHub 原始碼 ↗" : "GitHub Repository ↗"
+        }</a>
+      </div>
+    `;
+  } else if (p.link) {
+    linkBtn = `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${
+      currentLang === "zh" ? "前往 GitHub Repository ↗" : "Open GitHub Repository ↗"
+    }</a>`;
+  } else {
+    linkBtn = `<span class="status-pill ${p.status}">${currentLang === "zh" ? p.statusZh : p.statusEn}</span>`;
+  }
 
   document.getElementById("modalBody").innerHTML = `
     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
