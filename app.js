@@ -37,9 +37,15 @@ const I18N = {
     "craft.tabEng": "臺大工科核心基礎",
     "craft.tabDesign": "設計、活動與魔術",
     "craft.tabGear": "軟硬體生態系",
-    "beyond.title": "運動場上的節奏與未來藍圖",
+    "beyond.title": "影像故事、運動場與未來藍圖",
+    "beyond.g1": "玉山主峰拂曉登頂",
+    "beyond.g2": "桌球實戰瞬間",
+    "beyond.g3": "雷射切割風機原型",
+    "beyond.g4": "空拍與影像創作",
+    "beyond.g5": "返鄉輔導計劃展攤",
+    "beyond.g6": "山林岩壁攀登",
     "beyond.b1Title": "運動生活：羽球、長泳與球類",
-    "beyond.b1Desc": "羽球採進攻型打法（習慣 26–27 磅穿線）；長泳會在 50m 泳池進行 1000m–3000m 訓練，平時也打排球、桌球、騎單車與登山，喜歡運動把人聚在一起的能量。",
+    "beyond.b1Desc": "羽球採進攻型打法（習慣 26–27 磅穿線）；長泳會在 50m 泳池進行 1000m–3000m 訓練，平時也打桌球（NTU OWLS）、排球、單車與登百岳（玉山主峰）。",
     "beyond.b2Title": "創意表達：數位魔術與影像剪輯",
     "beyond.b2Desc": "探索近距離魔術手法結合手機網頁與穿戴裝置（手環）的互動體驗；也用 DJI Neo 空拍機與攝影剪輯記錄生活與活動故事。",
     "beyond.b3Title": "未來方向：跨境商業與創業探索",
@@ -84,9 +90,15 @@ const I18N = {
     "craft.tabEng": "NTU Engineering Core",
     "craft.tabDesign": "Design, Events & Magic",
     "craft.tabGear": "Hardware Ecosystem",
-    "beyond.title": "Athletics, Creativity & Future Vision",
+    "beyond.title": "Visual Stories, Athletics & Future Vision",
+    "beyond.g1": "Mt. Jade Summit (3952m)",
+    "beyond.g2": "Table Tennis Action",
+    "beyond.g3": "Laser-Cut Wind Turbine",
+    "beyond.g4": "DJI Aerial Flight",
+    "beyond.g5": "MOCSA Exhibition Booth",
+    "beyond.g6": "Rock-Trail Climbing",
     "beyond.b1Title": "Sports: Badminton, Long-Distance Swimming & More",
-    "beyond.b1Desc": "Offensive badminton player (26–27 lbs string tension) and 1000m–3000m swimmer in 50m pools—plus volleyball, table tennis, cycling, and hiking.",
+    "beyond.b1Desc": "Offensive badminton player (26–27 lbs string tension) and 1000m–3000m swimmer in 50m pools—plus table tennis (NTU OWLS), volleyball, cycling, and hiking Mt. Jade (3952m).",
     "beyond.b2Title": "Creative Tech: Digital Magic & Video Editing",
     "beyond.b2Desc": "Blending close-up sleight of hand with custom web apps and wearables, alongside aerial storytelling with a DJI Neo drone.",
     "beyond.b3Title": "Future Vision: Cross-Border Entrepreneurship",
@@ -135,12 +147,29 @@ const ITEMS = [
     statusZh: "社群參與 · 跨國執行",
     statusEn: "Participation · Cross-Border",
     tag: "Leadership · Design",
+    thumb: "assets/mocsa-poster.jpg",
     titleZh: "2026 緬甸青年數位賦能與職涯工作坊 & MOCSA",
     titleEn: "2026 Myanmar Youth Digital Empowerment Workshop & MOCSA",
     descZh: "參與緬甸僑生聯誼會（MOCSA）與跨國青年數位賦能工作坊籌畫，負責活動宣傳設計、主視覺、音控視訊與預算執行支援。",
     descEn: "Contributed to MOCSA student events and the 2026 Myanmar Youth Digital Empowerment & Career Guidance Workshop—covering planning, promotional design, AV, and execution.",
     bulletsZh: ["連結緬甸與台灣青年的教育與職涯交流", "負責海報、Logo、周邊商品與宣傳視覺設計", "累積大型活動統籌、音控視訊與預算編列經驗"],
     bulletsEn: ["Connecting youth initiatives across Myanmar and Taiwan", "Designed posters, logos, and event merchandise", "Hands-on AV, budgeting, and event coordination"],
+    link: null
+  },
+  {
+    id: "wind-turbine-prototype",
+    category: "community",
+    status: "shipped",
+    statusZh: "工程實作 · 原型製作",
+    statusEn: "Engineering · Prototype",
+    tag: "Hardware · Laser Cut",
+    thumb: "assets/wind-turbine.jpg",
+    titleZh: "雷射切割三葉片風機結構原型",
+    titleEn: "Laser-Cut 3-Blade Wind Turbine Prototype",
+    descZh: "結合工程力學與離岸風電課程概念，實際以雷射切割木板設計並組裝三葉片風機轉子與底座結構。",
+    descEn: "Hands-on engineering build designing and assembling a laser-cut 3-blade wooden wind turbine rotor and slotted base.",
+    bulletsZh: ["將風力發電與結構力學轉化為實體模型", "雷射切割葉片與卡榫底座設計", "團隊現場組裝與測試"],
+    bulletsEn: ["Translated wind energy concepts into a physical build", "Laser-cut rotor blades and interlocking base", "Team assembly and structural testing"],
     link: null
   },
   {
@@ -264,6 +293,7 @@ function renderProjects() {
       (p) => `
       <article class="project-card" data-id="${p.id}" tabindex="0" role="button">
         <div>
+          ${p.thumb ? `<img src="${p.thumb}" alt="${currentLang === "zh" ? p.titleZh : p.titleEn}" class="project-thumb" />` : ""}
           <div class="project-top">
             <span class="project-lang">${p.tag}</span>
             <span class="status-pill ${p.status}">${currentLang === "zh" ? p.statusZh : p.statusEn}</span>
