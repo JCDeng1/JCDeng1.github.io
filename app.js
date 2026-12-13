@@ -84,6 +84,8 @@
   const cards = [];
   let radius = 0, scrollAngle = 0, dragAngle = 0, angle = 0, front = -1;
   let centers = [], widths = [];
+  const ambA = document.getElementById("ambA"), ambB = document.getElementById("ambB");
+  let ambFlip = true;
 
   function buildRing() {
     photos.forEach((p, i) => {
@@ -104,7 +106,7 @@
   }
 
   function layoutRing() {
-    const ch = Math.min(Math.max(innerHeight * 0.46, 220), 470) * (innerWidth < 700 ? 0.72 : 1);
+    const ch = Math.min(Math.max(innerHeight * 0.42, 220), 470) * (innerWidth < 700 ? 0.7 : 1);
     ring.style.setProperty("--ch", ch + "px");
     const gap = ch * 0.08;
     widths = photos.map((p) => ch * (p.w / p.h));
@@ -120,8 +122,8 @@
   }
 
   function placeCard(c, i) {
-    const pop = i === front ? radius * 0.05 : 0;
-    c.style.transform = `rotateY(${centers[i]}deg) translateZ(${radius + pop}px)`;
+    const on = i === front;
+    c.style.transform = `rotateY(${centers[i]}deg) translateZ(${radius + (on ? radius * 0.06 : 0)}px) scale(${on ? 1.08 : 1})`;
   }
 
   function showMeta(i, force) {
@@ -130,8 +132,14 @@
     const p = photos[i];
     document.getElementById("rmCount").textContent = `${String(i + 1).padStart(2, "0")} / ${N}`;
     document.getElementById("rmTitle").textContent = isEn() ? p.en : p.zh;
+    root.style.setProperty("--hot", p.c);
+    const nextAmb = ambFlip ? ambA : ambB, prevAmb = ambFlip ? ambB : ambA;
+    nextAmb.src = `assets/photos/ring/${p.src}.jpg`;
+    nextAmb.classList.add("on");
+    prevAmb.classList.remove("on");
+    ambFlip = !ambFlip;
     cards.forEach((c, k) => {
-      c.style.setProperty("--b", k === i ? 1.03 : 0.72);
+      c.style.setProperty("--b", k === i ? 1.03 : 0.62);
       c.style.setProperty("--s", k === i ? 1.04 : 0.85);
       placeCard(c, k);
     });
