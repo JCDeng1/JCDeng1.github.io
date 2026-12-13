@@ -54,6 +54,7 @@
           const s = document.createElement("span");
           s.className = "ch";
           s.textContent = c;
+          s.style.setProperty("--i", chars.length);
           word.appendChild(s);
           chars.push(s);
         }
@@ -98,7 +99,7 @@
       img.alt = "";
       img.decoding = "async";
       b.appendChild(img);
-      b.addEventListener("click", () => { if (!dragMoved) openViewer(p); });
+      b.addEventListener("click", () => { if (!dragMoved) openViewer(p, b); });
       ring.appendChild(b);
       cards.push(b);
     });
@@ -128,8 +129,16 @@
 
   function showMeta(i, force) {
     if (i === front && !force) return;
+    const prev = front;
     front = i;
     const p = photos[i];
+    if (prev >= 0 && !force) {
+      SFX.note(i);
+      const t = document.getElementById("rmTitle");
+      t.classList.remove("swap");
+      void t.offsetWidth;
+      t.classList.add("swap");
+    }
     document.getElementById("rmCount").textContent = `${String(i + 1).padStart(2, "0")} / ${N}`;
     document.getElementById("rmTitle").textContent = isEn() ? p.en : p.zh;
     root.style.setProperty("--hot", p.c);
@@ -180,13 +189,46 @@
   });
 
   /* ---------- viewer ---------- */
-  function openViewer(p) {
-    const v = document.getElementById("viewer");
-    const img = document.getElementById("viewerImg");
-    img.src = `assets/photos/full/${p.src}.jpg`;
-    img.alt = isEn() ? p.en : p.zh;
+  const viewer = document.getElementById("viewer");
+  const vImg = document.getElementById("viewerImg");
+  let fromCard = null;
+
+  async function openViewer(p, card) {
+    fromCard = card || null;
+    vImg.src = `assets/photos/ring/${p.src}.jpg`; // already cached: shows instantly
+    vImg.alt = isEn() ? p.en : p.zh;
     document.getElementById("viewerCap").textContent = isEn() ? p.en : p.zh;
-    v.showModal();
+    try { await vImg.decode(); } catch (e) {}
+    viewer.showModal();
+    SFX.shutter();
+    viewer.classList.remove("flash");
+    void viewer.offsetWidth;
+    viewer.classList.add("flash");
+    if (!reduce) vImg.animate(zoomFrames(), { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" });
+    const full = new Image();
+    full.src = `assets/photos/full/${p.src}.jpg`;
+    full.decode().then(() => { if (viewer.open) vImg.src = full.src; }, () => {});
+  }
+
+  function zoomFrames() {
+    const to = vImg.getBoundingClientRect();
+    if (!fromCard || !to.width) return [{ opacity: 0, transform: "scale(.92)" }, { opacity: 1, transform: "none" }];
+    const f = fromCard.getBoundingClientRect();
+    const dx = f.left + f.width / 2 - (to.left + to.width / 2);
+    const dy = f.top + f.height / 2 - (to.top + to.height / 2);
+    const k = f.width / to.width;
+    return [{ transform: `translate(${dx}px, ${dy}px) scale(${k})`, opacity: 0.6 }, { transform: "none", opacity: 1 }];
+  }
+
+  function closeViewer() {
+    if (!viewer.open || viewer.classList.contains("closing")) return;
+    SFX.swoosh();
+    if (reduce) return viewer.close();
+    viewer.classList.add("closing");
+    const a = vImg.animate([...zoomFrames()].reverse().map((f, i) => (i ? { ...f, opacity: 0 } : f)), {
+      duration: 380, easing: "cubic-bezier(.5,0,.75,0)", fill: "forwards"
+    });
+    a.onfinish = () => { viewer.close(); viewer.classList.remove("closing"); a.cancel(); };
   }
 
   /* ---------- work list + cursor peek ---------- */
@@ -223,6 +265,7 @@
       if (fine) {
         a.addEventListener("pointerenter", () => {
           peekImg.src = `assets/work/${p.shot}.jpg`;
+          SFX.tick();
           peek.classList.add("on");
           cursor.classList.add("big");
         });
@@ -253,7 +296,9 @@
     if (!dragging) { vel *= 0.93; dragAngle += vel; }
     updateScrollAngle();
     const target = scrollAngle + dragAngle;
-    angle += (target - angle) * (reduce ? 1 : 0.12);
+    const step = (target - angle) * (reduce ? 1 : 0.12);
+    angle += step;
+    SFX.spin(Math.min(1, Math.abs(step) / 2.5));
     ring.style.transform = `translateZ(${-radius}px) rotateX(-6deg) rotateY(${angle}deg)`;
     showMeta(frontIndex(angle));
 
@@ -284,12 +329,34 @@
 
     document.getElementById("langToggle").addEventListener("click", () => setLang(!isEn()));
     document.getElementById("copyEmail").addEventListener("click", () => {
-      const done = () => toast(isEn() ? "Email copied" : "信箱已複製");
+      const done = () => { SFX.chime(); toast(isEn() ? "Email copied" : "信箱已複製"); };
       if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(EMAIL).then(done, () => toast(EMAIL));
       else toast(EMAIL);
     });
-    const viewer = document.getElementById("viewer");
-    viewer.addEventListener("click", (e) => e.target === viewer && viewer.close());
+    viewer.addEventListener("click", (e) => e.target === viewer && closeViewer());
+    viewer.querySelector(".viewer-close").addEventListener("click", (e) => { e.preventDefault(); closeViewer(); });
+    viewer.addEventListener("cancel", (e) => { e.preventDefault(); closeViewer(); });
+
+    /* sound toggle */
+    const sb = document.getElementById("soundToggle");
+    const setSound = (v) => {
+      SFX.set(v);
+      sb.setAttribute("aria-pressed", v);
+      document.body.classList.toggle("sound-on", v);
+      try { localStorage.setItem("sfx", v ? "1" : "0"); } catch (e) {}
+    };
+    sb.addEventListener("click", () => { setSound(!SFX.on); SFX.chime(); });
+    // remembered "on": the browser still needs one click before it may play, so arm on first interaction
+    let wants = false;
+    try { wants = localStorage.getItem("sfx") === "1"; } catch (e) {}
+    if (wants) {
+      document.body.classList.add("sound-on");
+      sb.setAttribute("aria-pressed", "true");
+      const arm = (e) => { if (e.target.closest("#soundToggle")) return; setSound(true); };
+      addEventListener("pointerdown", arm, { once: true });
+    }
+    document.querySelectorAll(".bar nav a, .contact-row a, #copyEmail").forEach((a) =>
+      a.addEventListener("pointerenter", () => SFX.tick(true)));
     addEventListener("resize", layoutRing);
     requestAnimationFrame(frame);
   });

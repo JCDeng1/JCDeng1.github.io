@@ -34,6 +34,7 @@
       <a href="#work"><span class="zh">作品</span><span class="en">Work</span></a>
       <a href="#contact"><span class="zh">聯絡</span><span class="en">Contact</span></a>
     </nav>
+    <button id="soundToggle" class="snd" type="button" aria-pressed="false" aria-label="Sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="zh">聲音</span><span class="en">Sound</span></button>
     <button id="langToggle" class="lang" type="button"><span class="zh" lang="en">EN</span><span class="en" lang="zh-Hant">中</span></button>
   </header>
 
@@ -90,6 +91,7 @@
   <footer class="foot"><span>© 2026 Alex Deng 鄧吉超</span><span class="zh">照片皆為本人拍攝</span><span class="en">All photos are my own</span></footer>
 
   <dialog class="viewer" id="viewer" aria-label="Photo">
+    <span class="flashlayer" aria-hidden="true"></span>
     <form method="dialog"><button class="viewer-close" aria-label="Close">×</button></form>
     <img id="viewerImg" alt="" />
     <p id="viewerCap"></p>
@@ -97,6 +99,7 @@
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
   <script src="photos.js"></script>
+  <script src="sound.js"></script>
   <script src="app.js" defer></script>
 </body>
 </html>
