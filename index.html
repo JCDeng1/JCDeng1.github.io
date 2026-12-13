@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alex Deng 鄧吉超</title>
-  <meta name="claude:search" content="A dark interactive personal portfolio. A giant name whose letters stretch and thicken near the cursor, a 3D ring of night and sunrise photos that spins as you scroll or drag, and a list of web projects where a screenshot follows the cursor. Ends with a large contact email." />
-  <meta name="description" content="鄧吉超 Alex Deng。臺大工科海洋系，用小米 13 Ultra 拍照，也寫網頁工具。" />
+  <meta name="claude:search" content="A dark interactive photography portfolio. A giant name whose letters stretch and thicken near the cursor, then a 3D ring of street, sunset and night photos that spins as you scroll or drag, with optional synthesised sound. Ends with a large contact email." />
+  <meta name="description" content="鄧吉超 Alex Deng。用小米 13 Ultra 拍下的街頭、光影和夜色。" />
   <meta name="theme-color" content="#08090a" />
   <link rel="canonical" href="https://jcdeng1.github.io/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23f3efe6'%3E%E9%84%A7%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jcdeng1.github.io/" />
   <meta property="og:title" content="Alex Deng 鄧吉超" />
-  <meta property="og:description" content="照片和程式。台北的光、吉隆坡的夜，還有我寫的網頁工具。" />
+  <meta property="og:description" content="台北的光、吉隆坡的夜，都是用手機拍的。" />
   <meta property="og:image" content="https://jcdeng1.github.io/assets/photos/ring/golden-avenue.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>
@@ -25,13 +25,11 @@
 </head>
 <body>
   <div class="cursor" id="cursor" aria-hidden="true"></div>
-  <div class="peek" id="peek" aria-hidden="true"><img alt="" /></div>
 
   <header class="bar">
     <a href="#top" class="mark">AD</a>
     <nav>
       <a href="#photos"><span class="zh">照片</span><span class="en">Photos</span></a>
-      <a href="#work"><span class="zh">作品</span><span class="en">Work</span></a>
       <a href="#contact"><span class="zh">聯絡</span><span class="en">Contact</span></a>
     </nav>
     <button id="soundToggle" class="snd" type="button" aria-pressed="false" aria-label="Sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="zh">聲音</span><span class="en">Sound</span></button>
@@ -45,8 +43,8 @@
       <div class="hero-foot">
         <p class="zh-name">鄧吉超</p>
         <p class="hero-copy">
-          <span class="zh">臺大工科海洋系。白天寫程式，其他時間帶著手機到處拍光。</span>
-          <span class="en">Engineering at National Taiwan University. Code by day; the rest of the time, chasing light with my phone.</span>
+          <span class="zh">帶著小米 13 Ultra 到處拍光。台北的傍晚、吉隆坡的夜，還有路上遇到的人。</span>
+          <span class="en">Chasing light with a Xiaomi 13 Ultra: Taipei evenings, Kuala Lumpur nights, and people met along the way.</span>
         </p>
         <p class="hint"><span class="zh">滑鼠移過名字試試</span><span class="en">Move over the name</span></p>
       </div>
@@ -67,23 +65,12 @@
       </div>
     </section>
 
-    <section class="work" id="work" aria-labelledby="work-title">
-      <h2 class="section-label" id="work-title"><span class="zh">作品</span><span class="en">Work</span></h2>
-      <ol class="work-list" id="workList"></ol>
-      <ul class="side-list">
-        <li><span class="zh">緬甸青年數位賦能工作坊：籌畫、海報、音控</span><span class="en">Myanmar Youth Digital Workshop: organising, posters, AV</span></li>
-        <li><span class="zh">雷射切割三葉片風機原型</span><span class="en">Laser-cut three-blade wind turbine prototype</span></li>
-        <li><span class="zh">數位魔術：手機網頁＋手環的近距離表演</span><span class="en">Digital magic: close-up tricks with phone web apps and wristbands</span></li>
-      </ul>
-    </section>
-
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <h2 class="section-label" id="contact-title"><span class="zh">聯絡</span><span class="en">Contact</span></h2>
-      <p class="contact-copy"><span class="zh">想合作網頁、拍照，或聊台灣和緬甸之間的機會，寫信給我。</span><span class="en">Web tools, photos, or opportunities between Taiwan and Myanmar: write to me.</span></p>
+      <p class="contact-copy"><span class="zh">想約拍、用照片，或只是聊聊攝影，寫信給我。</span><span class="en">Want a shoot, to use a photo, or just to talk photography? Write to me.</span></p>
       <a class="giant small" data-stretch href="mailto:alex.2020.kellen@gmail.com" aria-label="alex.2020.kellen@gmail.com"><span>Say</span><span>hello</span></a>
       <p class="contact-row">
         <button id="copyEmail" type="button">alex.2020.kellen@gmail.com</button>
-        <a href="https://github.com/JCDeng1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </p>
     </section>
   </main>

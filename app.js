@@ -5,20 +5,6 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
 
-  const PROJECTS = [
-    { name: "SnapLedger", shot: "snapledger", url: "https://jcdeng1.github.io/snapledger-pwa/",
-      zh: "手機記帳 App。拍發票、寫照片日記，資料只存在手機，沒網路也能用。",
-      en: "Phone expense tracker with receipt photos and a photo diary. Offline, data stays on the phone." },
-    { name: "PaperTrade", shot: "papertrade", url: "https://jcdeng1.github.io/papertrade-learning/",
-      zh: "零基礎學投資。先看懂 K 線，再用虛擬資金練習下單台股美股。",
-      en: "Investing for beginners: read candlesticks, then practise trading with play money." },
-    { name: "Trinx 3D", shot: "trinx", url: "https://jcdeng1.github.io/trinx-free2-3d/",
-      zh: "把我的單車做成 3D 模型：模擬變速、算齒比、查故障、記保養。",
-      en: "My bike as a 3D model: simulate gears, work out ratios, diagnose faults, log service." },
-    { name: "緬名館", shot: "myanmar-name", url: "https://jcdeng1.github.io/myanmar-name-studio/",
-      zh: "輸入生日，對應緬甸傳統出生星期字母，附寓意和發音。",
-      en: "Enter a birthday to get traditional Burmese weekday letters, meanings and pronunciation." }
-  ];
 
   /* ---------- language ---------- */
   function setLang(en) {
@@ -231,54 +217,6 @@
     a.onfinish = () => { viewer.close(); viewer.classList.remove("closing"); a.cancel(); };
   }
 
-  /* ---------- work list + cursor peek ---------- */
-  const peek = document.getElementById("peek");
-  const peekImg = peek.querySelector("img");
-  let px = mx, py = my;
-
-  function buildWork() {
-    const list = document.getElementById("workList");
-    PROJECTS.forEach((p) => {
-      const li = document.createElement("li");
-      li.className = "work-item";
-      const a = document.createElement("a");
-      a.href = p.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      const shot = document.createElement("span");
-      shot.className = "inline-shot";
-      const si = document.createElement("img");
-      si.src = `assets/work/${p.shot}.jpg`;
-      si.alt = "";
-      si.loading = "lazy";
-      shot.appendChild(si);
-      const h = document.createElement("h3");
-      h.textContent = p.name;
-      const d = document.createElement("p");
-      d.innerHTML = `<span class="zh"></span><span class="en"></span>`;
-      d.children[0].textContent = p.zh;
-      d.children[1].textContent = p.en;
-      const go = document.createElement("span");
-      go.className = "go";
-      go.innerHTML = `<span class="zh">開啟 ↗</span><span class="en">Open ↗</span>`;
-      a.append(shot, h, d, go);
-      if (fine) {
-        a.addEventListener("pointerenter", () => {
-          peekImg.src = `assets/work/${p.shot}.jpg`;
-          SFX.tick();
-          peek.classList.add("on");
-          cursor.classList.add("big");
-        });
-        a.addEventListener("pointerleave", () => {
-          peek.classList.remove("on");
-          cursor.classList.remove("big");
-        });
-      }
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-  }
-
   /* ---------- main loop ---------- */
   let lastPx = 0;
   function frame() {
@@ -286,12 +224,6 @@
     cy += (my - cy) * 0.35;
     cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
 
-    const tx = mx + 40, ty = my;
-    const dxp = tx - px;
-    px += dxp * 0.12;
-    py += (ty - py) * 0.12;
-    const rot = Math.max(-14, Math.min(14, dxp * 0.08));
-    peek.style.transform = `translate3d(${px}px, ${py - 0}px, 0) translate(-10%, -50%) scale(${peek.classList.contains("on") ? 1 : 0.8}) rotate(${rot}deg)`;
 
     if (!dragging) { vel *= 0.93; dragAngle += vel; }
     updateScrollAngle();
@@ -310,7 +242,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     splitGiants();
     buildRing();
-    buildWork();
     setLang(isEn());
     showMeta(0, true);
 
