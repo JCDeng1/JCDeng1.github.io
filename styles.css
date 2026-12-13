@@ -257,14 +257,16 @@ img {
 
 .ring {
   position: relative;
-  width: var(--cw);
-  height: calc(var(--cw) * 1.35);
+  width: 0;
+  height: var(--ch);
   transform-style: preserve-3d;
 }
 
 .card {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  height: 100%;
   padding: 0;
   border: 0;
   background: #000;
@@ -292,23 +294,19 @@ img {
   font-variant-numeric: tabular-nums;
 }
 
-.rm-time {
-  font-weight: 300;
-  font-stretch: 70%;
-  font-size: clamp(3rem, 7vw, 6rem);
-  line-height: 0.95;
-  color: var(--hot);
-}
-
-.rm-place {
-  margin-top: 8px;
-  font-weight: 600;
-}
-
-.rm-exif {
+.rm-count {
   color: var(--dim);
   font-size: 0.85rem;
-  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-title {
+  margin-top: 4px;
+  font-weight: 700;
+  font-stretch: 75%;
+  font-size: clamp(1.8rem, 4vw, 3.4rem);
+  line-height: 1;
+  color: var(--hot);
 }
 
 .ring-hint {

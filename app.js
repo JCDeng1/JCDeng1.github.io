@@ -75,26 +75,25 @@
     }
   }
 
-  /* ---------- 3D ring ---------- */
-  const photos = [...window.JOURNAL.yushan, ...window.JOURNAL.singapore];
+  /* ---------- 3D ring: cards keep their own aspect, laid out by arc length ---------- */
+  const photos = window.PHOTOS;
   const N = photos.length;
-  const step = 360 / N;
   const ring = document.getElementById("ring");
   const wrap = document.getElementById("ringWrap");
   const section = document.querySelector(".ring-section");
   const cards = [];
   let radius = 0, scrollAngle = 0, dragAngle = 0, angle = 0, front = -1;
+  let centers = [], widths = [];
 
   function buildRing() {
     photos.forEach((p, i) => {
       const b = document.createElement("button");
       b.className = "card";
       b.type = "button";
-      b.setAttribute("aria-label", `${p.zh} ${p.date} ${p.time}`);
+      b.setAttribute("aria-label", p.zh);
       const img = document.createElement("img");
-      img.src = `assets/journal/ring/${p.src}.jpg`;
+      img.src = `assets/photos/ring/${p.src}.jpg`;
       img.alt = "";
-      img.loading = i < 6 || i > N - 4 ? "eager" : "lazy";
       img.decoding = "async";
       b.appendChild(img);
       b.addEventListener("click", () => { if (!dragMoved) openViewer(p); });
@@ -105,29 +104,44 @@
   }
 
   function layoutRing() {
-    const cw = Math.min(Math.max(innerWidth * 0.22, 170), 340);
-    ring.style.setProperty("--cw", cw + "px");
-    radius = (cw / 2) / Math.tan(Math.PI / N) + 30;
-    cards.forEach((c, i) => placeCard(c, i));
+    const ch = Math.min(Math.max(innerHeight * 0.46, 220), 470) * (innerWidth < 700 ? 0.72 : 1);
+    ring.style.setProperty("--ch", ch + "px");
+    const gap = ch * 0.08;
+    widths = photos.map((p) => ch * (p.w / p.h));
+    const total = widths.reduce((s, w) => s + w + gap, 0);
+    radius = total / (2 * Math.PI);
+    let acc = 0;
+    centers = widths.map((w) => { const c = acc + w / 2; acc += w + gap; return (c / total) * 360; });
+    cards.forEach((c, i) => {
+      c.style.width = widths[i] + "px";
+      c.style.marginLeft = -widths[i] / 2 + "px";
+      placeCard(c, i);
+    });
   }
 
   function placeCard(c, i) {
-    const pop = i === front ? 60 : 0;
-    c.style.transform = `rotateY(${i * step}deg) translateZ(${radius + pop}px)`;
+    const pop = i === front ? radius * 0.05 : 0;
+    c.style.transform = `rotateY(${centers[i]}deg) translateZ(${radius + pop}px)`;
   }
 
   function showMeta(i, force) {
     if (i === front && !force) return;
     front = i;
     const p = photos[i];
-    document.getElementById("rmTime").textContent = p.time;
-    document.getElementById("rmPlace").textContent = `${isEn() ? p.en : p.zh}  ${p.date}`;
-    document.getElementById("rmExif").textContent = p.exif;
+    document.getElementById("rmCount").textContent = `${String(i + 1).padStart(2, "0")} / ${N}`;
+    document.getElementById("rmTitle").textContent = isEn() ? p.en : p.zh;
     cards.forEach((c, k) => {
-      c.style.setProperty("--b", k === i ? 1.04 : 0.8);
-      c.style.setProperty("--s", k === i ? 1.06 : 0.9);
+      c.style.setProperty("--b", k === i ? 1.03 : 0.72);
+      c.style.setProperty("--s", k === i ? 1.04 : 0.85);
       placeCard(c, k);
     });
+  }
+
+  function frontIndex(a) {
+    const look = ((-a % 360) + 360) % 360;
+    let best = 0, bd = 1e9;
+    centers.forEach((c, i) => { const d = Math.abs(((c - look + 540) % 360) - 180); if (d < bd) { bd = d; best = i; } });
+    return best;
   }
 
   function updateScrollAngle() {
@@ -161,9 +175,9 @@
   function openViewer(p) {
     const v = document.getElementById("viewer");
     const img = document.getElementById("viewerImg");
-    img.src = `assets/journal/full/${p.src}.jpg`;
+    img.src = `assets/photos/full/${p.src}.jpg`;
     img.alt = isEn() ? p.en : p.zh;
-    document.getElementById("viewerCap").textContent = `${isEn() ? p.en : p.zh}   ${p.date} ${p.time}   ${p.exif}`;
+    document.getElementById("viewerCap").textContent = isEn() ? p.en : p.zh;
     v.showModal();
   }
 
@@ -233,8 +247,7 @@
     const target = scrollAngle + dragAngle;
     angle += (target - angle) * (reduce ? 1 : 0.12);
     ring.style.transform = `translateZ(${-radius}px) rotateX(-6deg) rotateY(${angle}deg)`;
-    const idx = ((Math.round(-angle / step) % N) + N) % N;
-    showMeta(idx);
+    showMeta(frontIndex(angle));
 
     if (fine && (Math.abs(mx - lastPx) > 0.5 || true)) stretch();
     lastPx = mx;

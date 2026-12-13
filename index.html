@@ -12,8 +12,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jcdeng1.github.io/" />
   <meta property="og:title" content="Alex Deng 鄧吉超" />
-  <meta property="og:description" content="照片和程式。玉山的凌晨，新加坡的深夜，還有我寫的網頁工具。" />
-  <meta property="og:image" content="https://jcdeng1.github.io/assets/journal/thumb/20260618_045527.jpg" />
+  <meta property="og:description" content="照片和程式。台北的光、吉隆坡的夜，還有我寫的網頁工具。" />
+  <meta property="og:image" content="https://jcdeng1.github.io/assets/photos/ring/golden-avenue.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>
     try { if (localStorage.getItem("portfolio-lang") === "en") document.documentElement.classList.add("en"); } catch (e) {}
@@ -43,8 +43,8 @@
       <div class="hero-foot">
         <p class="zh-name">鄧吉超</p>
         <p class="hero-copy">
-          <span class="zh">臺大工科海洋系。白天寫程式，晚上帶著小米 13 Ultra 去拍天亮和夜景。</span>
-          <span class="en">Engineering at National Taiwan University. Code by day; sunrises and city nights on a Xiaomi 13 Ultra after dark.</span>
+          <span class="zh">臺大工科海洋系。白天寫程式，其他時間帶著手機到處拍光。</span>
+          <span class="en">Engineering at National Taiwan University. Code by day; the rest of the time, chasing light with my phone.</span>
         </p>
         <p class="hint"><span class="zh">滑鼠移過名字試試</span><span class="en">Move over the name</span></p>
       </div>
@@ -57,10 +57,9 @@
           <div class="ring" id="ring"></div>
         </div>
         <div class="ring-meta" aria-live="polite">
-          <p class="rm-time" id="rmTime">04:55</p>
-          <p class="rm-place" id="rmPlace"></p>
-          <p class="rm-exif" id="rmExif"></p>
-        </div>
+          <p class="rm-count" id="rmCount"></p>
+          <p class="rm-title" id="rmTitle"></p>
+                  </div>
         <p class="ring-hint"><span class="zh">往下滑或拖曳轉動・點照片放大</span><span class="en">Scroll or drag to spin · click to open</span></p>
       </div>
     </section>
@@ -86,7 +85,7 @@
     </section>
   </main>
 
-  <footer class="foot"><span>© 2026 Alex Deng 鄧吉超</span><span class="zh">照片皆為本人以 Xiaomi 13 Ultra 拍攝</span><span class="en">All photos mine, Xiaomi 13 Ultra</span></footer>
+  <footer class="foot"><span>© 2026 Alex Deng 鄧吉超</span><span class="zh">照片皆為本人拍攝</span><span class="en">All photos are my own</span></footer>
 
   <dialog class="viewer" id="viewer" aria-label="Photo">
     <form method="dialog"><button class="viewer-close" aria-label="Close">×</button></form>
@@ -95,7 +94,7 @@
   </dialog>
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
-  <script src="journal.js"></script>
+  <script src="photos.js"></script>
   <script src="app.js" defer></script>
 </body>
 </html>
