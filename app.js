@@ -1,5 +1,4 @@
 {
-  const EMAIL = "alex.2020.kellen@gmail.com";
   const root = document.documentElement;
   const isEn = () => root.classList.contains("en");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -259,11 +258,6 @@
     }
 
     document.getElementById("langToggle").addEventListener("click", () => setLang(!isEn()));
-    document.getElementById("copyEmail").addEventListener("click", () => {
-      const done = () => { SFX.chime(); toast(isEn() ? "Email copied" : "信箱已複製"); };
-      if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(EMAIL).then(done, () => toast(EMAIL));
-      else toast(EMAIL);
-    });
     viewer.addEventListener("click", (e) => e.target === viewer && closeViewer());
     viewer.querySelector(".viewer-close").addEventListener("click", (e) => { e.preventDefault(); closeViewer(); });
     viewer.addEventListener("cancel", (e) => { e.preventDefault(); closeViewer(); });
@@ -286,8 +280,7 @@
       const arm = (e) => { if (e.target.closest("#soundToggle")) return; setSound(true); };
       addEventListener("pointerdown", arm, { once: true });
     }
-    document.querySelectorAll(".bar nav a, .contact-row a, #copyEmail").forEach((a) =>
-      a.addEventListener("pointerenter", () => SFX.tick(true)));
+
     addEventListener("resize", layoutRing);
     requestAnimationFrame(frame);
   });
