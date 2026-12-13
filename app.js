@@ -1,125 +1,271 @@
-const EMAIL = "alex.2020.kellen@gmail.com";
-const root = document.documentElement;
-const isEn = () => root.classList.contains("en");
+{
+  const EMAIL = "alex.2020.kellen@gmail.com";
+  const root = document.documentElement;
+  const isEn = () => root.classList.contains("en");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
 
-function setLang(en) {
-  root.classList.toggle("en", en);
-  root.lang = en ? "en" : "zh-Hant";
-  try {
-    localStorage.setItem("portfolio-lang", en ? "en" : "zh");
-  } catch (e) {}
-  if (current) showClock(current);
-}
+  const PROJECTS = [
+    { name: "SnapLedger", shot: "snapledger", url: "https://jcdeng1.github.io/snapledger-pwa/",
+      zh: "手機記帳 App。拍發票、寫照片日記，資料只存在手機，沒網路也能用。",
+      en: "Phone expense tracker with receipt photos and a photo diary. Offline, data stays on the phone." },
+    { name: "PaperTrade", shot: "papertrade", url: "https://jcdeng1.github.io/papertrade-learning/",
+      zh: "零基礎學投資。先看懂 K 線，再用虛擬資金練習下單台股美股。",
+      en: "Investing for beginners: read candlesticks, then practise trading with play money." },
+    { name: "Trinx 3D", shot: "trinx", url: "https://jcdeng1.github.io/trinx-free2-3d/",
+      zh: "把我的單車做成 3D 模型：模擬變速、算齒比、查故障、記保養。",
+      en: "My bike as a 3D model: simulate gears, work out ratios, diagnose faults, log service." },
+    { name: "緬名館", shot: "myanmar-name", url: "https://jcdeng1.github.io/myanmar-name-studio/",
+      zh: "輸入生日，對應緬甸傳統出生星期字母，附寓意和發音。",
+      en: "Enter a birthday to get traditional Burmese weekday letters, meanings and pronunciation." }
+  ];
 
-function toast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toast.t);
-  toast.t = setTimeout(() => el.classList.remove("show"), 2200);
-}
-
-function copyEmail() {
-  const done = () => toast(isEn() ? "Email copied" : "信箱已複製");
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(EMAIL).then(done, () => toast(EMAIL));
-  } else {
-    toast(EMAIL);
+  /* ---------- language ---------- */
+  function setLang(en) {
+    root.classList.toggle("en", en);
+    root.lang = en ? "en" : "zh-Hant";
+    try { localStorage.setItem("portfolio-lang", en ? "en" : "zh"); } catch (e) {}
+    if (front >= 0) showMeta(front, true);
   }
-}
 
-/* Journal: one figure per photo, portraits paired side by side. */
-let current = null;
-const clock = {};
-
-function showClock(p) {
-  current = p;
-  clock.date.textContent = p.date;
-  clock.place.textContent = isEn() ? p.en : p.zh;
-  clock.exif.textContent = p.exif;
-  if (clock.time.textContent !== p.time) {
-    clock.time.textContent = p.time;
-    clock.time.classList.remove("tick");
-    void clock.time.offsetWidth;
-    clock.time.classList.add("tick");
+  /* ---------- toast + copy ---------- */
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(() => el.classList.remove("show"), 2000);
   }
-}
 
-function figure(p) {
-  const fig = document.createElement("figure");
-  fig.className = "frame " + (p.h > p.w ? "tall" : p.h === p.w ? "square" : "wide");
-  fig.style.setProperty("--ar", `${p.w} / ${p.h}`);
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.setAttribute("aria-label", `${p.zh} ${p.time}`);
-  const img = document.createElement("img");
-  img.src = `assets/journal/thumb/${p.src}.jpg`;
-  img.srcset = `assets/journal/thumb/${p.src}.jpg 1000w, assets/journal/full/${p.src}.jpg 2200w`;
-  img.sizes = p.h > p.w ? "(max-width: 900px) 50vw, 34vw" : "(max-width: 900px) 100vw, 70vw";
-  img.width = p.w;
-  img.height = p.h;
-  img.alt = "";
-  img.loading = "lazy";
-  img.decoding = "async";
-  btn.appendChild(img);
-  btn.addEventListener("click", () => openViewer(p));
-  const cap = document.createElement("figcaption");
-  cap.innerHTML = `<span class="t">${p.time}</span><span class="e">${p.exif}</span>`;
-  fig.append(btn, cap);
-  fig._photo = p;
-  return fig;
-}
+  /* ---------- cursor ---------- */
+  const cursor = document.getElementById("cursor");
+  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
 
-function renderFrames(list, el) {
-  for (let i = 0; i < list.length; i++) {
-    const p = list[i];
-    const next = list[i + 1];
-    if (p.h > p.w && next && next.h > next.w) {
-      const row = document.createElement("div");
-      row.className = "pair";
-      row.append(figure(p), figure(next));
-      el.appendChild(row);
-      i++;
-    } else {
-      el.appendChild(figure(p));
+  /* ---------- stretchy giant type ---------- */
+  const chars = [];
+  function splitGiants() {
+    document.querySelectorAll("[data-stretch]").forEach((el) => {
+      [...el.children].forEach((word) => {
+        const txt = word.textContent;
+        word.textContent = "";
+        word.className = "w";
+        word.setAttribute("aria-hidden", "true");
+        for (const c of txt) {
+          const s = document.createElement("span");
+          s.className = "ch";
+          s.textContent = c;
+          word.appendChild(s);
+          chars.push(s);
+        }
+      });
+    });
+  }
+
+  function stretch() {
+    const R = Math.max(220, innerWidth * 0.22);
+    for (const s of chars) {
+      const r = s.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > innerHeight + 50) continue;
+      const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2));
+      const t = Math.max(0, 1 - d / R);
+      const k = t * t * (3 - 2 * t);
+      s.style.setProperty("--wd", (62 + 63 * k).toFixed(1));
+      s.style.setProperty("--wg", (300 + 600 * k).toFixed(0));
+      s.style.setProperty("--c", k > 0.55 ? "var(--hot)" : "var(--ink)");
     }
   }
+
+  /* ---------- 3D ring ---------- */
+  const photos = [...window.JOURNAL.yushan, ...window.JOURNAL.singapore];
+  const N = photos.length;
+  const step = 360 / N;
+  const ring = document.getElementById("ring");
+  const wrap = document.getElementById("ringWrap");
+  const section = document.querySelector(".ring-section");
+  const cards = [];
+  let radius = 0, scrollAngle = 0, dragAngle = 0, angle = 0, front = -1;
+
+  function buildRing() {
+    photos.forEach((p, i) => {
+      const b = document.createElement("button");
+      b.className = "card";
+      b.type = "button";
+      b.setAttribute("aria-label", `${p.zh} ${p.date} ${p.time}`);
+      const img = document.createElement("img");
+      img.src = `assets/journal/thumb/${p.src}.jpg`;
+      img.alt = "";
+      img.loading = i < 6 || i > N - 4 ? "eager" : "lazy";
+      img.decoding = "async";
+      b.appendChild(img);
+      b.addEventListener("click", () => { if (!dragMoved) openViewer(p); });
+      ring.appendChild(b);
+      cards.push(b);
+    });
+    layoutRing();
+  }
+
+  function layoutRing() {
+    const cw = Math.min(Math.max(innerWidth * 0.2, 150), 300);
+    ring.style.setProperty("--cw", cw + "px");
+    radius = (cw / 2) / Math.tan(Math.PI / N) + 30;
+    cards.forEach((c, i) => {
+      c.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`;
+    });
+  }
+
+  function showMeta(i, force) {
+    if (i === front && !force) return;
+    front = i;
+    const p = photos[i];
+    document.getElementById("rmTime").textContent = p.time;
+    document.getElementById("rmPlace").textContent = `${isEn() ? p.en : p.zh}  ${p.date}`;
+    document.getElementById("rmExif").textContent = p.exif;
+    cards.forEach((c, k) => {
+      c.style.setProperty("--b", k === i ? 1 : 0.45);
+      c.style.setProperty("--s", k === i ? 1 : 0.6);
+    });
+  }
+
+  function updateScrollAngle() {
+    const r = section.getBoundingClientRect();
+    const total = r.height - innerHeight;
+    const prog = Math.min(1, Math.max(0, -r.top / total));
+    scrollAngle = -prog * 360;
+  }
+
+  let dragging = false, dragMoved = false, lastX = 0, vel = 0;
+  wrap.addEventListener("pointerdown", (e) => {
+    dragging = true; dragMoved = false; lastX = e.clientX; vel = 0;
+    wrap.classList.add("dragging");
+  });
+  addEventListener("pointermove", (e) => {
+    mx = e.clientX; my = e.clientY;
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    if (Math.abs(dx) > 3) dragMoved = true;
+    lastX = e.clientX;
+    vel = dx * 0.25;
+    dragAngle += vel;
+  });
+  addEventListener("pointerup", () => {
+    dragging = false;
+    wrap.classList.remove("dragging");
+    setTimeout(() => (dragMoved = false), 0);
+  });
+
+  /* ---------- viewer ---------- */
+  function openViewer(p) {
+    const v = document.getElementById("viewer");
+    const img = document.getElementById("viewerImg");
+    img.src = `assets/journal/full/${p.src}.jpg`;
+    img.alt = isEn() ? p.en : p.zh;
+    document.getElementById("viewerCap").textContent = `${isEn() ? p.en : p.zh}   ${p.date} ${p.time}   ${p.exif}`;
+    v.showModal();
+  }
+
+  /* ---------- work list + cursor peek ---------- */
+  const peek = document.getElementById("peek");
+  const peekImg = peek.querySelector("img");
+  let px = mx, py = my;
+
+  function buildWork() {
+    const list = document.getElementById("workList");
+    PROJECTS.forEach((p) => {
+      const li = document.createElement("li");
+      li.className = "work-item";
+      const a = document.createElement("a");
+      a.href = p.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      const shot = document.createElement("span");
+      shot.className = "inline-shot";
+      const si = document.createElement("img");
+      si.src = `assets/work/${p.shot}.jpg`;
+      si.alt = "";
+      si.loading = "lazy";
+      shot.appendChild(si);
+      const h = document.createElement("h3");
+      h.textContent = p.name;
+      const d = document.createElement("p");
+      d.innerHTML = `<span class="zh"></span><span class="en"></span>`;
+      d.children[0].textContent = p.zh;
+      d.children[1].textContent = p.en;
+      const go = document.createElement("span");
+      go.className = "go";
+      go.innerHTML = `<span class="zh">開啟 ↗</span><span class="en">Open ↗</span>`;
+      a.append(shot, h, d, go);
+      if (fine) {
+        a.addEventListener("pointerenter", () => {
+          peekImg.src = `assets/work/${p.shot}.jpg`;
+          peek.classList.add("on");
+          cursor.classList.add("big");
+        });
+        a.addEventListener("pointerleave", () => {
+          peek.classList.remove("on");
+          cursor.classList.remove("big");
+        });
+      }
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------- main loop ---------- */
+  let lastPx = 0;
+  function frame() {
+    cx += (mx - cx) * 0.35;
+    cy += (my - cy) * 0.35;
+    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+
+    const tx = mx + 40, ty = my;
+    const dxp = tx - px;
+    px += dxp * 0.12;
+    py += (ty - py) * 0.12;
+    const rot = Math.max(-14, Math.min(14, dxp * 0.08));
+    peek.style.transform = `translate3d(${px}px, ${py - 0}px, 0) translate(-10%, -50%) scale(${peek.classList.contains("on") ? 1 : 0.8}) rotate(${rot}deg)`;
+
+    if (!dragging) { vel *= 0.93; dragAngle += vel; }
+    updateScrollAngle();
+    const target = scrollAngle + dragAngle;
+    angle += (target - angle) * (reduce ? 1 : 0.12);
+    ring.style.transform = `translateZ(${-radius}px) rotateX(-6deg) rotateY(${angle}deg)`;
+    const idx = ((Math.round(-angle / step) % N) + N) % N;
+    showMeta(idx);
+
+    if (fine && (Math.abs(mx - lastPx) > 0.5 || true)) stretch();
+    lastPx = mx;
+    requestAnimationFrame(frame);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    splitGiants();
+    buildRing();
+    buildWork();
+    setLang(isEn());
+    showMeta(0, true);
+
+    if (fine) document.body.classList.add("has-cursor");
+    else {
+      // touch: let the name breathe on its own
+      let t = 0;
+      setInterval(() => {
+        t += 0.06;
+        const r = document.querySelector(".hero .giant").getBoundingClientRect();
+        mx = r.left + (Math.sin(t) * 0.5 + 0.5) * r.width;
+        my = r.top + r.height * (0.3 + 0.4 * (Math.cos(t * 0.7) * 0.5 + 0.5));
+        stretch();
+      }, reduce ? 1e9 : 60);
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => setLang(!isEn()));
+    document.getElementById("copyEmail").addEventListener("click", () => {
+      const done = () => toast(isEn() ? "Email copied" : "信箱已複製");
+      if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(EMAIL).then(done, () => toast(EMAIL));
+      else toast(EMAIL);
+    });
+    const viewer = document.getElementById("viewer");
+    viewer.addEventListener("click", (e) => e.target === viewer && viewer.close());
+    addEventListener("resize", layoutRing);
+    requestAnimationFrame(frame);
+  });
 }
-
-function openViewer(p) {
-  const v = document.getElementById("viewer");
-  const img = document.getElementById("viewerImg");
-  img.src = `assets/journal/full/${p.src}.jpg`;
-  img.alt = isEn() ? p.en : p.zh;
-  document.getElementById("viewerCaption").textContent = `${isEn() ? p.en : p.zh}  ${p.date} ${p.time}  ${p.exif}`;
-  v.showModal();
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  clock.date = document.getElementById("clockDate");
-  clock.time = document.getElementById("clockTime");
-  clock.place = document.getElementById("clockPlace");
-  clock.exif = document.getElementById("clockExif");
-
-  renderFrames(window.JOURNAL.yushan, document.getElementById("framesYushan"));
-  renderFrames(window.JOURNAL.singapore, document.getElementById("framesSingapore"));
-  showClock(window.JOURNAL.yushan[0]);
-
-  const io = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.isIntersecting && showClock(e.target._photo)),
-    { rootMargin: "-45% 0px -50% 0px" }
-  );
-  document.querySelectorAll(".frame").forEach((f) => io.observe(f));
-
-  setLang(isEn());
-  document.getElementById("langToggle").addEventListener("click", () => setLang(!isEn()));
-  document.getElementById("copyEmail").addEventListener("click", copyEmail);
-
-  const viewer = document.getElementById("viewer");
-  viewer.addEventListener("click", (e) => e.target === viewer && viewer.close());
-  viewer.addEventListener("close", () => document.getElementById("viewerImg").removeAttribute("src"));
-
-  const header = document.querySelector(".site-header");
-  const hero = document.querySelector(".hero");
-  new IntersectionObserver(([e]) => header.classList.toggle("solid", !e.isIntersecting), { threshold: 0.05 }).observe(hero);
-});
