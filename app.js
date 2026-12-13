@@ -92,7 +92,7 @@
       b.type = "button";
       b.setAttribute("aria-label", `${p.zh} ${p.date} ${p.time}`);
       const img = document.createElement("img");
-      img.src = `assets/journal/thumb/${p.src}.jpg`;
+      img.src = `assets/journal/ring/${p.src}.jpg`;
       img.alt = "";
       img.loading = i < 6 || i > N - 4 ? "eager" : "lazy";
       img.decoding = "async";
@@ -105,12 +105,15 @@
   }
 
   function layoutRing() {
-    const cw = Math.min(Math.max(innerWidth * 0.2, 150), 300);
+    const cw = Math.min(Math.max(innerWidth * 0.22, 170), 340);
     ring.style.setProperty("--cw", cw + "px");
     radius = (cw / 2) / Math.tan(Math.PI / N) + 30;
-    cards.forEach((c, i) => {
-      c.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`;
-    });
+    cards.forEach((c, i) => placeCard(c, i));
+  }
+
+  function placeCard(c, i) {
+    const pop = i === front ? 60 : 0;
+    c.style.transform = `rotateY(${i * step}deg) translateZ(${radius + pop}px)`;
   }
 
   function showMeta(i, force) {
@@ -121,8 +124,9 @@
     document.getElementById("rmPlace").textContent = `${isEn() ? p.en : p.zh}  ${p.date}`;
     document.getElementById("rmExif").textContent = p.exif;
     cards.forEach((c, k) => {
-      c.style.setProperty("--b", k === i ? 1 : 0.45);
-      c.style.setProperty("--s", k === i ? 1 : 0.6);
+      c.style.setProperty("--b", k === i ? 1.04 : 0.8);
+      c.style.setProperty("--s", k === i ? 1.06 : 0.9);
+      placeCard(c, k);
     });
   }
 
