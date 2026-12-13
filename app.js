@@ -143,13 +143,29 @@ const ITEMS = [
     demo: "https://jcdeng1.github.io/papertrade-learning/"
   },
   {
+    id: "myanmar-name-studio",
+    category: "software",
+    status: "shipped",
+    statusZh: "已完成 · GitHub",
+    statusEn: "Shipped · GitHub",
+    tag: "JavaScript · Culture",
+    titleZh: "Myanmar Name Studio 緬甸取名工作室",
+    titleEn: "Myanmar Name Studio",
+    descZh: "緬甸取名與發音工作室，附語音範例，讓台灣朋友也能認識緬甸名字的結構與唸法。",
+    descEn: "A Myanmar naming and pronunciation studio with audio samples, introducing how Burmese names are built and spoken.",
+    bulletsZh: ["緬甸名字取名與發音介紹", "內建語音範例", "公開於 GitHub (@JCDeng1)"],
+    bulletsEn: ["Myanmar name generation & pronunciation", "Built-in audio samples", "Public on GitHub (@JCDeng1)"],
+    link: "https://github.com/JCDeng1/myanmar-name-studio",
+    demo: "https://jcdeng1.github.io/myanmar-name-studio/"
+  },
+  {
     id: "mocsa-workshop",
     category: "community",
     status: "participation",
     statusZh: "社群參與 · 跨國執行",
     statusEn: "Participation · Cross-Border",
     tag: "Leadership · Design",
-    thumb: "assets/mocsa-poster.jpg",
+    thumb: "assets/thumbs/mocsa-poster.jpg",
     titleZh: "2026 緬甸青年數位賦能與職涯工作坊 & MOCSA",
     titleEn: "2026 Myanmar Youth Digital Empowerment Workshop & MOCSA",
     descZh: "參與緬甸僑生聯誼會（MOCSA）與跨國青年數位賦能工作坊籌畫，負責活動宣傳設計、主視覺、音控視訊與預算執行支援。",
@@ -165,7 +181,7 @@ const ITEMS = [
     statusZh: "工程實作 · 原型製作",
     statusEn: "Engineering · Prototype",
     tag: "Hardware · Laser Cut",
-    thumb: "assets/wind-turbine.jpg",
+    thumb: "assets/thumbs/wind-turbine.jpg",
     titleZh: "雷射切割三葉片風機結構原型",
     titleEn: "Laser-Cut 3-Blade Wind Turbine Prototype",
     descZh: "結合工程力學與離岸風電課程概念，實際以雷射切割木板設計並組裝三葉片風機轉子與底座結構。",
@@ -218,7 +234,10 @@ const ITEMS = [
     descEn: "Two web application projects covering personal finance visualization and library catalog workflows.",
     bulletsZh: ["FinalProjectSmartFinance：個人財務視覺整理", "FinalProjectLibrary：館藏檢索與借閱介面", "皆可於 GitHub 檢視原始碼"],
     bulletsEn: ["FinalProjectSmartFinance: personal finance UI", "FinalProjectLibrary: catalog & borrowing flow", "Source available on GitHub"],
-    link: "https://github.com/JCDeng1"
+    link: "https://github.com/JCDeng1/FinalProjectSmartFinance",
+    extraLinks: [
+      { labelZh: "Library 原始碼 ↗", labelEn: "Library Repository ↗", url: "https://github.com/JCDeng1/FinalProjectLibrary" }
+    ]
   }
 ];
 
@@ -262,15 +281,48 @@ function showToast(msg) {
 }
 
 function copyEmail() {
-  navigator.clipboard.writeText(EMAIL).then(() => {
-    showToast(currentLang === "zh" ? `已複製 ${EMAIL}` : `Copied ${EMAIL}`);
-  });
+  const done = () => showToast(currentLang === "zh" ? `已複製 ${EMAIL}` : `Copied ${EMAIL}`);
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = EMAIL;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      done();
+    } catch (e) {
+      showToast(EMAIL);
+    }
+    ta.remove();
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(EMAIL).then(done, fallback);
+  } else {
+    fallback();
+  }
+}
+
+function store(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem(key);
+    localStorage.setItem(key, value);
+  } catch (e) {
+    return null;
+  }
 }
 
 function applyLang(lang) {
   currentLang = lang;
   document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
   document.getElementById("langToggle").textContent = lang === "zh" ? "EN" : "繁中";
+  store("portfolio-lang", lang);
+  const skip = document.querySelector(".skip-link");
+  if (skip) skip.textContent = lang === "zh" ? "跳到主要內容" : "Skip to content";
+  document.getElementById("cmdInput").placeholder =
+    lang === "zh" ? "輸入指令或跳轉區塊... (e.g. projects, theme, lang)" : "Type a command or section... (e.g. projects, theme, lang)";
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
@@ -296,7 +348,7 @@ function renderProjects() {
       (p) => `
       <article class="project-card" data-id="${p.id}" tabindex="0" role="button">
         <div>
-          ${p.thumb ? `<img src="${p.thumb}" alt="${currentLang === "zh" ? p.titleZh : p.titleEn}" class="project-thumb" />` : ""}
+          ${p.thumb ? `<img src="${p.thumb}" alt="${currentLang === "zh" ? p.titleZh : p.titleEn}" class="project-thumb" loading="lazy" decoding="async" />` : ""}
           <div class="project-top">
             <span class="project-lang">${p.tag}</span>
             <span class="status-pill ${p.status}">${currentLang === "zh" ? p.statusZh : p.statusEn}</span>
@@ -367,9 +419,15 @@ function openProjectModal(id) {
       </div>
     `;
   } else if (p.link) {
-    linkBtn = `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${
-      currentLang === "zh" ? "前往 GitHub Repository ↗" : "Open GitHub Repository ↗"
-    }</a>`;
+    const extras = (p.extraLinks || [])
+      .map(
+        (l) =>
+          `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">${currentLang === "zh" ? l.labelZh : l.labelEn}</a>`
+      )
+      .join("");
+    linkBtn = `<div style="display:flex; gap:10px; flex-wrap:wrap;"><a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${
+      extras ? (currentLang === "zh" ? "SmartFinance 原始碼 ↗" : "SmartFinance Repository ↗") : currentLang === "zh" ? "前往 GitHub Repository ↗" : "Open GitHub Repository ↗"
+    }</a>${extras}</div>`;
   } else {
     linkBtn = `<span class="status-pill ${p.status}">${currentLang === "zh" ? p.statusZh : p.statusEn}</span>`;
   }
@@ -390,7 +448,9 @@ function openProjectModal(id) {
 }
 
 function openLightbox(src, caption) {
-  document.getElementById("lightboxImg").src = src;
+  const img = document.getElementById("lightboxImg");
+  img.src = src;
+  img.alt = caption;
   document.getElementById("lightboxCaption").textContent = caption;
   document.getElementById("lightboxModal").classList.add("open");
 }
@@ -399,7 +459,8 @@ function toggleTheme() {
   const html = document.documentElement;
   const next = html.dataset.theme === "dark" ? "light" : "dark";
   html.dataset.theme = next;
-  localStorage.setItem("portfolio-theme", next);
+  store("portfolio-theme", next);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "dark" ? "#0b0f17" : "#f8fafc");
   document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
 }
 
@@ -442,6 +503,12 @@ function initCommandPalette() {
 
   document.getElementById("cmdTrigger").addEventListener("click", openCmd);
   input.addEventListener("input", () => renderCmds(input.value));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const first = list.querySelector(".cmd-item");
+      if (first) first.click();
+    }
+  });
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
@@ -454,11 +521,11 @@ function initCommandPalette() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+  const savedTheme = store("portfolio-theme") || "dark";
   document.documentElement.dataset.theme = savedTheme;
   document.getElementById("themeIcon").textContent = savedTheme === "dark" ? "☀️" : "🌙";
 
-  applyLang("zh");
+  applyLang(store("portfolio-lang") === "en" ? "en" : "zh");
   initCommandPalette();
 
   document.getElementById("themeToggle").addEventListener("click", toggleTheme);
@@ -485,9 +552,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.querySelectorAll("[data-lightbox]").forEach((el) => {
-    el.addEventListener("click", () => {
+    const open = () => {
       const cap = currentLang === "zh" ? el.dataset.captionZh : el.dataset.captionEn;
       openLightbox(el.dataset.lightbox, cap);
+    };
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
     });
   });
 
@@ -500,10 +574,29 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const glow = document.getElementById("cursorGlow");
-  window.addEventListener("pointermove", (e) => {
-    glow.style.setProperty("--mx", `${e.clientX}px`);
-    glow.style.setProperty("--my", `${e.clientY}px`);
-  });
+  if (window.matchMedia("(pointer: fine)").matches) {
+    let raf = 0;
+    window.addEventListener("pointermove", (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        glow.style.setProperty("--mx", `${e.clientX}px`);
+        glow.style.setProperty("--my", `${e.clientY}px`);
+        raf = 0;
+      });
+    });
+  }
+
+  const navLinks = document.querySelectorAll(".nav-link");
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`));
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  document.querySelectorAll("main section[id]").forEach((sec) => sectionObserver.observe(sec));
 
   const observer = new IntersectionObserver(
     (entries) => {

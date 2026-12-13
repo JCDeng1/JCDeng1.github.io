@@ -35,6 +35,37 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.project-card:focus-visible,
+.gallery-card:focus-visible,
+.bento-photo:focus-visible,
+.portrait-frame:focus-visible {
+  outline-offset: 4px;
 }
 
 body {
@@ -121,9 +152,24 @@ body {
   transition: color 0.2s;
 }
 
+.nav-link {
+  position: relative;
+}
+
 .nav-link:hover,
 .nav-link.active {
   color: var(--text);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 
 .nav-actions {
@@ -978,8 +1024,35 @@ kbd {
 }
 
 @media (max-width: 900px) {
+  html {
+    scroll-padding-top: 116px;
+  }
+  .nav-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 0 0;
+    row-gap: 6px;
+  }
   .nav-links {
+    order: 3;
+    width: 100%;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 6px 0 12px;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .nav-links::-webkit-scrollbar {
     display: none;
+  }
+  .nav-link.active::after {
+    bottom: 4px;
+  }
+  .section {
+    padding: 60px 0;
+  }
+  .gallery-grid {
+    grid-auto-rows: 240px;
   }
   .hero-grid,
   .bento-grid,
@@ -999,5 +1072,45 @@ kbd {
   }
   .card-bottom {
     right: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-tag,
+  .cmd-trigger {
+    display: none;
+  }
+  .hero-cta .btn {
+    flex: 1 1 auto;
+  }
+  .contact-card {
+    padding: 34px 20px;
+  }
+  .contact-actions .btn {
+    width: 100%;
+    word-break: break-all;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-glow {
+    display: none;
   }
 }

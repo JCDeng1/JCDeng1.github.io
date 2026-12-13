@@ -4,12 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alex Deng (鄧吉超) — Engineer · Creator · Entrepreneur</title>
+  <meta name="description" content="Alex Deng（鄧吉超）— 來自緬甸的臺大工科海洋系學生。PWA 與網頁開發、活動設計、數位魔術與跨境創業探索的個人作品集。" />
+  <meta name="author" content="Alex Deng (鄧吉超)" />
+  <meta name="theme-color" content="#0b0f17" />
+  <link rel="canonical" href="https://jcdeng1.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0f17'/%3E%3Ccircle cx='32' cy='32' r='14' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jcdeng1.github.io/" />
+  <meta property="og:title" content="Alex Deng (鄧吉超) — Engineer · Creator · Entrepreneur" />
+  <meta property="og:description" content="Myanmar → Taiwan · NTU ESOE. PWA 開發、活動設計、數位魔術與跨境創業探索。" />
+  <meta property="og:image" content="https://jcdeng1.github.io/assets/thumbs/portrait.jpg" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("portfolio-theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#main" class="skip-link">跳到主要內容</a>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
   <!-- Top Navigation -->
@@ -41,7 +62,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- Hero Section -->
     <section id="hero" class="hero section">
       <div class="container hero-grid">
@@ -87,8 +108,8 @@
         </div>
 
         <div class="hero-visual reveal">
-          <div class="portrait-frame" data-lightbox="assets/portrait.jpg" data-caption-zh="Alex Deng（鄧吉超）" data-caption-en="Alex Deng (鄧吉超)">
-            <img src="assets/portrait.jpg" alt="Alex Deng portrait" class="portrait-img" />
+          <div class="portrait-frame" tabindex="0" role="button" data-lightbox="assets/portrait.jpg" data-caption-zh="Alex Deng（鄧吉超）" data-caption-en="Alex Deng (鄧吉超)">
+            <img src="assets/portrait.jpg" alt="Alex Deng portrait" class="portrait-img" width="1080" height="1620" fetchpriority="high" decoding="async" />
             <div class="portrait-overlay">
               <span class="zoom-hint" data-i18n="hero.zoomHint">點擊放大檢視</span>
             </div>
@@ -128,8 +149,8 @@
             </div>
           </article>
 
-          <article class="bento-card bento-photo reveal" data-lightbox="assets/outdoor.jpg" data-caption-zh="台北日常 · 臺大生活" data-caption-en="Taipei · Life at NTU">
-            <img src="assets/outdoor.jpg" alt="Alex Deng in Taipei" class="bento-img outdoor-img" />
+          <article class="bento-card bento-photo reveal" tabindex="0" role="button" data-lightbox="assets/outdoor.jpg" data-caption-zh="台北日常 · 臺大生活" data-caption-en="Taipei · Life at NTU">
+            <img src="assets/thumbs/outdoor.jpg" alt="Alex Deng in Taipei" class="bento-img outdoor-img" width="675" height="900" loading="lazy" decoding="async" />
             <div class="bento-photo-caption">
               <span class="mono-tag">TAIPEI · GONGGUAN</span>
               <p data-i18n="identity.photoCaption">保持好奇，從想法走到實作</p>
@@ -196,48 +217,48 @@
         </div>
 
         <div class="gallery-grid reveal" id="photoGallery">
-          <figure class="gallery-card gallery-tall" data-lightbox="assets/yushan-summit.jpg" data-caption-zh="玉山主峰 3952m · 拂曉登頂" data-caption-en="Mt. Jade Main Peak (3952m) · Dawn Summit">
-            <img src="assets/yushan-summit.jpg" alt="Alex Deng at Mt. Jade Main Peak 3952m" style="object-position: center 45%;" />
+          <figure class="gallery-card gallery-tall" tabindex="0" role="button" data-lightbox="assets/yushan-summit.jpg" data-caption-zh="玉山主峰 3952m · 拂曉登頂" data-caption-en="Mt. Jade Main Peak (3952m) · Dawn Summit">
+            <img src="assets/thumbs/yushan-summit.jpg" width="675" height="900" loading="lazy" decoding="async" alt="Alex Deng at Mt. Jade Main Peak 3952m" style="object-position: center 45%;" />
             <figcaption>
               <span class="mono-tag">3952M · MT. JADE</span>
               <p data-i18n="beyond.g1">玉山主峰拂曉登頂</p>
             </figcaption>
           </figure>
 
-          <figure class="gallery-card gallery-wide" data-lightbox="assets/table-tennis.jpg" data-caption-zh="NTU OWLS 桌球實戰" data-caption-en="Table Tennis in NTU OWLS Jersey">
-            <img src="assets/table-tennis.jpg" alt="Alex playing table tennis in NTU OWLS shirt" style="object-position: center 25%;" />
+          <figure class="gallery-card gallery-wide" tabindex="0" role="button" data-lightbox="assets/table-tennis.jpg" data-caption-zh="NTU OWLS 桌球實戰" data-caption-en="Table Tennis in NTU OWLS Jersey">
+            <img src="assets/thumbs/table-tennis.jpg" width="900" height="600" loading="lazy" decoding="async" alt="Alex playing table tennis in NTU OWLS shirt" style="object-position: center 25%;" />
             <figcaption>
               <span class="mono-tag">SPORTS · NTU OWLS</span>
               <p data-i18n="beyond.g2">桌球實戰瞬間</p>
             </figcaption>
           </figure>
 
-          <figure class="gallery-card" data-lightbox="assets/wind-turbine.jpg" data-caption-zh="雷射切割三葉片風機原型" data-caption-en="Laser-Cut 3-Blade Wind Turbine Prototype">
-            <img src="assets/wind-turbine.jpg" alt="Laser-cut wooden wind turbine prototype" style="object-position: center 50%;" />
+          <figure class="gallery-card" tabindex="0" role="button" data-lightbox="assets/wind-turbine.jpg" data-caption-zh="雷射切割三葉片風機原型" data-caption-en="Laser-Cut 3-Blade Wind Turbine Prototype">
+            <img src="assets/thumbs/wind-turbine.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Laser-cut wooden wind turbine prototype" style="object-position: center 50%;" />
             <figcaption>
               <span class="mono-tag">HARDWARE · ESOE</span>
               <p data-i18n="beyond.g3">雷射切割風機原型</p>
             </figcaption>
           </figure>
 
-          <figure class="gallery-card" data-lightbox="assets/drone-flight.jpg" data-caption-zh="DJI 空拍飛行測試" data-caption-en="DJI Drone in Flight">
-            <img src="assets/drone-flight.jpg" alt="DJI drone hovering in flight" style="object-position: center 55%;" />
+          <figure class="gallery-card" tabindex="0" role="button" data-lightbox="assets/drone-flight.jpg" data-caption-zh="DJI 空拍飛行測試" data-caption-en="DJI Drone in Flight">
+            <img src="assets/thumbs/drone-flight.jpg" width="900" height="675" loading="lazy" decoding="async" alt="DJI drone hovering in flight" style="object-position: center 55%;" />
             <figcaption>
               <span class="mono-tag">AERIAL · DJI</span>
               <p data-i18n="beyond.g4">空拍與影像創作</p>
             </figcaption>
           </figure>
 
-          <figure class="gallery-card" data-lightbox="assets/mocsa-booth.jpg" data-caption-zh="緬甸青年返鄉輔導計劃成果展攤" data-caption-en="Myanmar Youth Homecoming Tutoring Exhibition Booth">
-            <img src="assets/mocsa-booth.jpg" alt="Myanmar Youth Homecoming Tutoring exhibition booth" style="object-position: center 35%;" />
+          <figure class="gallery-card" tabindex="0" role="button" data-lightbox="assets/mocsa-booth.jpg" data-caption-zh="緬甸青年返鄉輔導計劃成果展攤" data-caption-en="Myanmar Youth Homecoming Tutoring Exhibition Booth">
+            <img src="assets/thumbs/mocsa-booth.jpg" width="900" height="506" loading="lazy" decoding="async" alt="Myanmar Youth Homecoming Tutoring exhibition booth" style="object-position: center 35%;" />
             <figcaption>
               <span class="mono-tag">COMMUNITY · MOCSA</span>
               <p data-i18n="beyond.g5">返鄉輔導計劃展攤</p>
             </figcaption>
           </figure>
 
-          <figure class="gallery-card" data-lightbox="assets/hiking.jpg" data-caption-zh="山林岩壁步道攀登" data-caption-en="Forest Rock-Trail Climbing">
-            <img src="assets/hiking.jpg" alt="Alex climbing a rock trail" style="object-position: center 35%;" />
+          <figure class="gallery-card" tabindex="0" role="button" data-lightbox="assets/hiking.jpg" data-caption-zh="山林岩壁步道攀登" data-caption-en="Forest Rock-Trail Climbing">
+            <img src="assets/thumbs/hiking.jpg" width="675" height="900" loading="lazy" decoding="async" alt="Alex climbing a rock trail" style="object-position: center 35%;" />
             <figcaption>
               <span class="mono-tag">OUTDOOR · TRAIL</span>
               <p data-i18n="beyond.g6">山林岩壁攀登</p>
@@ -315,7 +336,7 @@
   <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
     <div class="lightbox-dialog" role="dialog" aria-modal="true">
       <button class="modal-close" id="lightboxClose" aria-label="Close">✕</button>
-      <img id="lightboxImg" src="" alt="" />
+      <img id="lightboxImg" alt="" />
       <p id="lightboxCaption" class="lightbox-caption"></p>
     </div>
   </div>
@@ -331,6 +352,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
